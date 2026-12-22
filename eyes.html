@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A card for you</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #050514; color: #f0dccd;
+                 font-family: Georgia, serif; text-align: center; }
+    video { position: fixed; inset: 0; width: 100vw; height: 100vh;
+            object-fit: cover; opacity: 0; transition: opacity 2s; }
+    video.on { opacity: 1; }
+    #card { position: fixed; inset: 0; display: grid; place-content: center;
+            gap: 1rem; cursor: pointer; transition: opacity 1.5s; }
+    #card.gone { opacity: 0; pointer-events: none; }
+    #card h1 { font-size: 2rem; margin: 0; }
+    #card p { margin: 0; opacity: .7; }
+  </style>
+</head>
+<body>
+  <video id="v" src="ascii_image_audio.mp4" loop playsinline></video>
+  <div id="card">
+    <h1>Hi Name, this is for you</h1>
+    <p>Tap to open</p>
+  </div>
+  <script>
+    const v = document.getElementById("v"), card = document.getElementById("card");
+    card.onclick = () => {
+      card.classList.add("gone");
+      v.classList.add("on");
+      v.play();
+      document.documentElement.requestFullscreen?.();
+    };
+  </script>
+</body>
+</html>
